@@ -84,10 +84,10 @@ Seeded by `DemoSeeder`. Password for all: `password`
 
 | Email | Role | Can upload/delete diagrams |
 |---|---|---|
-| `a.kirubakaran@intranet.local` | Solution Architect | yes |
-| `m.fernandez@intranet.local` | Administrator | yes |
-| `d.whitlock@intranet.local` | Engineer | yes |
-| `p.lindqvist@intranet.local` | Viewer | no (read only) |
+| `a.kirubakaran@example.test` | Solution Architect | yes |
+| `m.fernandez@example.test` | Administrator | yes |
+| `d.whitlock@example.test` | Engineer | yes |
+| `p.lindqvist@example.test` | Viewer | no (read only) |
 
 > The demo credentials box only renders when `APP_ENV=local`. Remove the seeder
 > call before deploying to a shared environment.
@@ -212,4 +212,3 @@ history does not leak to another).
    configured `ARCHHUB_MAX_UPLOAD_KB`
 
 No `npm install` or asset build is required.
-
