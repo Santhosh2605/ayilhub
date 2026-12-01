@@ -30,7 +30,7 @@ class BackupPruneCommand extends Command
         $keep = collect();
 
         foreach (['daily' => 'daily', 'weekly' => 'weekly'] as $tier) {
-            $limit = (int) config("archhub.backup.retention.{$tier}");
+            $limit = (int) config("ayilarc.backup.retention.{$tier}");
 
             $keep = $keep->merge(
                 Backup::where('tier', $tier)
@@ -47,7 +47,7 @@ class BackupPruneCommand extends Command
             $keep->push($latest);
         }
 
-        if (config('archhub.backup.retention.keep_last_verified')) {
+        if (config('ayilarc.backup.retention.keep_last_verified')) {
             $lastVerified = Backup::where('status', Backup::STATUS_COMPLETED)
                 ->where('verification_status', 'verified')
                 ->latest('verified_at')
@@ -105,7 +105,7 @@ class BackupPruneCommand extends Command
         if ($backup->filename) {
             Storage::disk($backup->disk)->delete($backup->filename);
 
-            if ($offsite = config('archhub.backup.offsite_disk')) {
+            if ($offsite = config('ayilarc.backup.offsite_disk')) {
                 Storage::disk($offsite)->delete($backup->filename);
             }
         }

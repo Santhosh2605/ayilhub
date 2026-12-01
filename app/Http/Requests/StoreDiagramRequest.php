@@ -17,7 +17,7 @@ class StoreDiagramRequest extends FormRequest
 
     public function rules(): array
     {
-        $maxKilobytes = (int) config('archhub.uploads.max_size_kb', 25600);
+        $maxKilobytes = (int) config('ayilarc.uploads.max_size_kb', 25600);
 
         return [
             'project_id' => ['required', Rule::exists(Project::class, 'id')],
@@ -31,7 +31,7 @@ class StoreDiagramRequest extends FormRequest
                 'file',
                 "max:{$maxKilobytes}",
                 // `extensions` (not `mimes`) because .drawio and .vsdx have no reliable MIME map.
-                'extensions:'.implode(',', config('archhub.uploads.allowed_extensions')),
+                'extensions:'.implode(',', config('ayilarc.uploads.allowed_extensions')),
             ],
         ];
     }
@@ -39,8 +39,8 @@ class StoreDiagramRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'file.extensions' => 'Allowed formats: '.strtoupper(implode(', ', config('archhub.uploads.allowed_extensions'))).'.',
-            'file.max' => 'The diagram may not be larger than '.round(config('archhub.uploads.max_size_kb') / 1024).' MB.',
+            'file.extensions' => 'Allowed formats: '.strtoupper(implode(', ', config('ayilarc.uploads.allowed_extensions'))).'.',
+            'file.max' => 'The diagram may not be larger than '.round(config('ayilarc.uploads.max_size_kb') / 1024).' MB.',
         ];
     }
 }

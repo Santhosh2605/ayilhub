@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Schedule;
 |--------------------------------------------------------------------------
 | Requires a single cron entry on the server:
 |
-|   * * * * * cd /var/www/archhub && php artisan schedule:run >> /dev/null 2>&1
+|   * * * * * cd /var/www/ayilarc && php artisan schedule:run >> /dev/null 2>&1
 |
 | Order matters. The nightly backup runs first; pruning diagram files and
 | expiring old archives only happen afterwards, so a retention job can never

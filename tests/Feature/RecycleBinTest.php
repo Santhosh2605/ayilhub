@@ -207,7 +207,7 @@ class RecycleBinTest extends TestCase
 
     public function test_the_prune_command_only_purges_past_the_retention_window(): void
     {
-        config(['archhub.uploads.recycle_bin_days' => 30]);
+        config(['ayilarc.uploads.recycle_bin_days' => 30]);
 
         $recent = $this->makeDiagram('Recent');
         $recent->delete();

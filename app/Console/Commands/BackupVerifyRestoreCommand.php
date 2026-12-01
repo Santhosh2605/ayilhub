@@ -32,8 +32,8 @@ class BackupVerifyRestoreCommand extends Command
 
     public function handle(RestoreService $restore): int
     {
-        if (! config('archhub.backup.verify.enabled')) {
-            $this->warn('Restore verification is disabled (archhub.backup.verify.enabled).');
+        if (! config('ayilarc.backup.verify.enabled')) {
+            $this->warn('Restore verification is disabled (ayilarc.backup.verify.enabled).');
 
             return self::SUCCESS;
         }

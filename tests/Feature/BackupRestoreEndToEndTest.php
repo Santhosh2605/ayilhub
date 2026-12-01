@@ -24,7 +24,7 @@ use Tests\TestCase;
  * This is the only test that exercises real pg_dump/pg_restore against a real
  * PostgreSQL server, so it needs a live database and operator credentials:
  *
- *   export DB_RESTORE_USERNAME=archhub_restore
+ *   export DB_RESTORE_USERNAME=ayilarc_restore
  *   export DB_RESTORE_PASSWORD=...
  *   php artisan test --filter=BackupRestoreEndToEnd
  *
@@ -47,9 +47,9 @@ class BackupRestoreEndToEndTest extends TestCase
             'database.default' => 'pgsql',
             'database.connections.pgsql.host' => env('DB_HOST', '127.0.0.1'),
             'database.connections.pgsql.port' => env('DB_PORT', '5432'),
-            'database.connections.pgsql.database' => 'archhub_test',
-            'database.connections.pgsql.username' => env('DB_USERNAME', 'archhub'),
-            'database.connections.pgsql.password' => env('DB_PASSWORD', 'archhub_app_pw'),
+            'database.connections.pgsql.database' => 'ayilarc_test',
+            'database.connections.pgsql.username' => env('DB_USERNAME', 'ayilarc'),
+            'database.connections.pgsql.password' => env('DB_PASSWORD', 'ayilarc_app_pw'),
         ]);
 
         DB::purge('pgsql');
@@ -64,9 +64,9 @@ class BackupRestoreEndToEndTest extends TestCase
 
         config([
             'filesystems.disks.e2e' => ['driver' => 'local', 'root' => $this->diagramsRoot, 'throw' => true],
-            'archhub.uploads.disk' => 'e2e',
+            'ayilarc.uploads.disk' => 'e2e',
             'filesystems.disks.e2e_backups' => ['driver' => 'local', 'root' => $this->diagramsRoot.'/backups', 'throw' => true],
-            'archhub.backup.disk' => 'e2e_backups',
+            'ayilarc.backup.disk' => 'e2e_backups',
         ]);
     }
 

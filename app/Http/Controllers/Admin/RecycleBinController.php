@@ -19,7 +19,7 @@ class RecycleBinController extends Controller
     public function index(Request $request): View
     {
         $tab = $request->query('bin') === 'projects' ? 'projects' : 'diagrams';
-        $retentionDays = (int) config('archhub.uploads.recycle_bin_days');
+        $retentionDays = (int) config('ayilarc.uploads.recycle_bin_days');
 
         $diagrams = Diagram::onlyTrashed()
             ->with(['project' => fn ($query) => $query->withTrashed()])
@@ -133,7 +133,7 @@ class RecycleBinController extends Controller
 
         try {
             $title = $diagram->title;
-            Storage::disk(config('archhub.uploads.disk'))->delete($diagram->file_path);
+            Storage::disk(config('ayilarc.uploads.disk'))->delete($diagram->file_path);
             $diagram->forceDelete();
 
             ActivityLog::record('diagram.purged', "permanently deleted **{$title}**");
@@ -160,7 +160,7 @@ class RecycleBinController extends Controller
 
         try {
             $name = $project->name;
-            $disk = Storage::disk(config('archhub.uploads.disk'));
+            $disk = Storage::disk(config('ayilarc.uploads.disk'));
 
             $diagrams = Diagram::withTrashed()->where('project_id', $project->id)->get();
 
@@ -186,7 +186,7 @@ class RecycleBinController extends Controller
 
     private function fileWarning(Diagram $diagram): string
     {
-        return Storage::disk(config('archhub.uploads.disk'))->exists($diagram->file_path)
+        return Storage::disk(config('ayilarc.uploads.disk'))->exists($diagram->file_path)
             ? ''
             : ' Note: the underlying file is missing from storage, so the record was restored without a preview.';
     }

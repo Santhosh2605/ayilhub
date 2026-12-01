@@ -25,11 +25,11 @@ class BackupManifest
 
     public static function make(): self
     {
-        $key = (string) config('archhub.backup.signing_key');
+        $key = (string) config('ayilarc.backup.signing_key');
 
         if ($key === '') {
             throw new RuntimeException(
-                'archhub.backup.signing_key is empty. Set ARCHHUB_BACKUP_KEY before creating backups.'
+                'ayilarc.backup.signing_key is empty. Set AYILARC_BACKUP_KEY before creating backups.'
             );
         }
 
@@ -83,13 +83,13 @@ class BackupManifest
                 : 'INVALID — not produced by this installation, or tampered with',
         ];
 
-        $formatOk = ($manifest['format_version'] ?? null) === config('archhub.backup.format_version');
+        $formatOk = ($manifest['format_version'] ?? null) === config('ayilarc.backup.format_version');
         $checks[] = [
             'label' => 'Archive format version',
             'ok' => $formatOk,
             'detail' => $formatOk
                 ? 'v'.($manifest['format_version'] ?? '?').' (supported)'
-                : 'v'.($manifest['format_version'] ?? '?').' — this build restores v'.config('archhub.backup.format_version'),
+                : 'v'.($manifest['format_version'] ?? '?').' — this build restores v'.config('ayilarc.backup.format_version'),
         ];
 
         $driverOk = ($manifest['database']['driver'] ?? null) === 'pgsql';

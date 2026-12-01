@@ -86,7 +86,7 @@ class BackupTest extends TestCase
             'status' => Backup::STATUS_COMPLETED,
             'trigger' => 'manual',
             'tier' => 'daily',
-            'filename' => 'archhub-missing.tar.gz',
+            'filename' => 'ayilarc-missing.tar.gz',
             'disk' => 'backups',
         ]);
 
@@ -160,7 +160,7 @@ class BackupTest extends TestCase
             'status' => Backup::STATUS_COMPLETED,
             'trigger' => 'scheduled',
             'tier' => $tier,
-            'filename' => "archhub-{$tier}-{$daysAgo}.tar.gz",
+            'filename' => "ayilarc-{$tier}-{$daysAgo}.tar.gz",
             'disk' => 'backups',
             'verification_status' => $verification,
             'verified_at' => $verification === 'verified' ? now()->subDays($daysAgo) : null,
@@ -174,7 +174,7 @@ class BackupTest extends TestCase
     public function test_retention_keeps_the_configured_number_of_each_tier(): void
     {
         Storage::fake('backups');
-        config(['archhub.backup.retention.daily' => 3, 'archhub.backup.retention.weekly' => 2]);
+        config(['ayilarc.backup.retention.daily' => 3, 'ayilarc.backup.retention.weekly' => 2]);
 
         foreach (range(1, 6) as $d) {
             $this->completed('daily', $d);
@@ -192,7 +192,7 @@ class BackupTest extends TestCase
     public function test_retention_never_deletes_the_most_recent_or_the_last_verified_archive(): void
     {
         Storage::fake('backups');
-        config(['archhub.backup.retention.daily' => 1, 'archhub.backup.retention.weekly' => 0]);
+        config(['ayilarc.backup.retention.daily' => 1, 'ayilarc.backup.retention.weekly' => 0]);
 
         $oldVerified = $this->completed('weekly', 90, 'verified');
         $newest = $this->completed('daily', 0);
@@ -206,7 +206,7 @@ class BackupTest extends TestCase
     public function test_retention_dry_run_changes_nothing(): void
     {
         Storage::fake('backups');
-        config(['archhub.backup.retention.daily' => 1, 'archhub.backup.retention.weekly' => 0]);
+        config(['ayilarc.backup.retention.daily' => 1, 'ayilarc.backup.retention.weekly' => 0]);
 
         foreach (range(1, 4) as $d) {
             $this->completed('daily', $d);
@@ -220,7 +220,7 @@ class BackupTest extends TestCase
     public function test_the_archive_file_is_deleted_along_with_the_record(): void
     {
         Storage::fake('backups');
-        config(['archhub.backup.retention.daily' => 1, 'archhub.backup.retention.weekly' => 0]);
+        config(['ayilarc.backup.retention.daily' => 1, 'ayilarc.backup.retention.weekly' => 0]);
 
         $keep = $this->completed('daily', 1);
         $drop = $this->completed('daily', 10);

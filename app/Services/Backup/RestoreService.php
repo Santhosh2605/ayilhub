@@ -408,7 +408,7 @@ class RestoreService
      */
     private function run(array $command, array $env = []): Process
     {
-        $process = new Process($command, null, $env ?: null, null, (float) config('archhub.backup.timeout'));
+        $process = new Process($command, null, $env ?: null, null, (float) config('ayilarc.backup.timeout'));
         $process->run();
 
         if (! $process->isSuccessful()) {

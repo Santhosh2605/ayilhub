@@ -108,7 +108,7 @@ class DiagramTest extends TestCase
 
     public function test_oversized_files_are_rejected(): void
     {
-        config(['archhub.uploads.max_size_kb' => 100]);
+        config(['ayilarc.uploads.max_size_kb' => 100]);
 
         $response = $this->actingAs($this->architect())->post(route('diagrams.store'), $this->payload([
             'file' => UploadedFile::fake()->create('huge.png', 500),

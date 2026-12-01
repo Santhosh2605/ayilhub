@@ -1,7 +1,7 @@
 @php
-    $maxMb = round(config('archhub.uploads.max_size_kb') / 1024);
-    $allowed = strtoupper(implode(', ', config('archhub.uploads.allowed_extensions')));
-    $accept = '.'.implode(',.', config('archhub.uploads.allowed_extensions'));
+    $maxMb = round(config('ayilarc.uploads.max_size_kb') / 1024);
+    $allowed = strtoupper(implode(', ', config('ayilarc.uploads.allowed_extensions')));
+    $accept = '.'.implode(',.', config('ayilarc.uploads.allowed_extensions'));
 
     // Only repopulate the form when the upload bounced back with errors —
     // otherwise a successful upload leaves stale values in the reopened modal.
@@ -84,7 +84,7 @@
                 </div>
             </div>
 
-            @if (config('archhub.uploads.keep_versions'))
+            @if (config('ayilarc.uploads.keep_versions'))
                 <p class="hint" style="margin-top:12px">
                     Version history is on: uploading the same title again keeps the previous revision and marks it superseded.
                 </p>

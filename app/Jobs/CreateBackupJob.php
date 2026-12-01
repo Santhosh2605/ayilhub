@@ -27,7 +27,7 @@ class CreateBackupJob implements ShouldQueue
         /** Capture a damaged state anyway — used by the pre-restore safety backup. */
         public readonly bool $allowInconsistent = false,
     ) {
-        $this->timeout = (int) config('archhub.backup.timeout') + 120;
+        $this->timeout = (int) config('ayilarc.backup.timeout') + 120;
     }
 
     public function handle(BackupService $service): void
@@ -60,7 +60,7 @@ class CreateBackupJob implements ShouldQueue
             $backup->update([
                 'status' => Backup::STATUS_COMPLETED,
                 'filename' => $result['filename'],
-                'disk' => config('archhub.backup.disk'),
+                'disk' => config('ayilarc.backup.disk'),
                 'size' => $result['size'],
                 'checksum' => $result['checksum'],
                 'manifest' => $result['manifest'],
@@ -90,7 +90,7 @@ class CreateBackupJob implements ShouldQueue
      */
     private function copyOffsite(Backup $backup): void
     {
-        $offsite = config('archhub.backup.offsite_disk');
+        $offsite = config('ayilarc.backup.offsite_disk');
 
         if (! $offsite) {
             return;

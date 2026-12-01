@@ -45,7 +45,7 @@ use Symfony\Component\Process\Process;
  */
 class BackupService
 {
-    public const LOCK_KEY = 'archhub:backup-retention';
+    public const LOCK_KEY = 'ayilarc:backup-retention';
 
     /**
      * Tables whose schema is backed up but whose rows are not.
@@ -64,7 +64,7 @@ class BackupService
      */
     public function create(Backup $backup, bool $allowInconsistent = false): array
     {
-        $disk = Storage::disk(config('archhub.backup.disk'));
+        $disk = Storage::disk(config('ayilarc.backup.disk'));
         $timestamp = CarbonImmutable::now('UTC');
         $slug = $timestamp->format('Y-m-d-His');
 
@@ -98,7 +98,7 @@ class BackupService
             }
 
             $manifest = BackupManifest::make()->sign([
-                'format_version' => config('archhub.backup.format_version'),
+                'format_version' => config('ayilarc.backup.format_version'),
                 'created_at' => $timestamp->toIso8601String(),
                 'snapshot_at' => $snapshotAt->toIso8601String(),
                 'trigger' => $backup->trigger,
@@ -141,7 +141,7 @@ class BackupService
                 json_encode($manifest, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)
             );
 
-            $filename = "archhub-{$slug}.tar.gz";
+            $filename = "ayilarc-{$slug}.tar.gz";
             $finalTmp = $staging.'/'.$filename;
 
             $this->run([
@@ -208,7 +208,7 @@ class BackupService
     /** @return int number of diagram files archived */
     private function archiveDiagrams(string $target): int
     {
-        $root = Storage::disk(config('archhub.uploads.disk'))->path('diagrams');
+        $root = Storage::disk(config('ayilarc.uploads.disk'))->path('diagrams');
 
         if (! is_dir($root)) {
             // No uploads yet — still emit a valid (empty) tar so the archive
@@ -343,7 +343,7 @@ class BackupService
      */
     private function run(array $command, array $env = []): Process
     {
-        $process = new Process($command, null, $env ?: null, null, (float) config('archhub.backup.timeout'));
+        $process = new Process($command, null, $env ?: null, null, (float) config('ayilarc.backup.timeout'));
         $process->run();
 
         if (! $process->isSuccessful()) {

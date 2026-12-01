@@ -9,6 +9,6 @@
     <div style="font-weight:600">No deleted {{ $what }}</div>
     <div style="font-size:13px;color:var(--muted);margin-top:4px">
         Anything deleted appears here and stays recoverable for
-        {{ config('archhub.uploads.recycle_bin_days') }} days.
+        {{ config('ayilarc.uploads.recycle_bin_days') }} days.
     </div>
 </div>

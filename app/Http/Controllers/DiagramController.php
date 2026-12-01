@@ -48,11 +48,11 @@ class DiagramController extends Controller
         $path = $file->storeAs(
             "diagrams/{$project->id}",
             Str::uuid().'.'.$extension,
-            config('archhub.uploads.disk')
+            config('ayilarc.uploads.disk')
         );
 
         // Supersede any previous revision carrying the same title in this project.
-        if (config('archhub.uploads.keep_versions')) {
+        if (config('ayilarc.uploads.keep_versions')) {
             Diagram::where('project_id', $project->id)
                 ->where('title', $data['title'])
                 ->update(['is_current' => false]);
@@ -84,7 +84,7 @@ class DiagramController extends Controller
     /** Streams the stored file for inline viewing in the lightbox. */
     public function file(Diagram $diagram): StreamedResponse
     {
-        $disk = Storage::disk(config('archhub.uploads.disk'));
+        $disk = Storage::disk(config('ayilarc.uploads.disk'));
 
         abort_unless($disk->exists($diagram->file_path), 404);
 
@@ -98,7 +98,7 @@ class DiagramController extends Controller
 
     public function download(Diagram $diagram): StreamedResponse
     {
-        $disk = Storage::disk(config('archhub.uploads.disk'));
+        $disk = Storage::disk(config('ayilarc.uploads.disk'));
 
         abort_unless($disk->exists($diagram->file_path), 404);
 

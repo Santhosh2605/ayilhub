@@ -41,7 +41,7 @@
                     @forelse ($diagrams as $diagram)
                         @php
                             $daysLeft = max(0, (int) ($retentionDays - $diagram->deleted_at->diffInDays(now())));
-                            $fileExists = Storage::disk(config('archhub.uploads.disk'))->exists($diagram->file_path);
+                            $fileExists = Storage::disk(config('ayilarc.uploads.disk'))->exists($diagram->file_path);
                             $parentTrashed = $diagram->project?->trashed();
                         @endphp
                         <tr>

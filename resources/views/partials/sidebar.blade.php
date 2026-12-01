@@ -6,7 +6,7 @@
 <aside class="sidebar" id="sidebar">
     <script>
         try {
-            if (window.innerWidth > 900 && localStorage.getItem('archhub-sidebar-collapsed') === '1') {
+            if (window.innerWidth > 900 && localStorage.getItem('ayilarc-sidebar-collapsed') === '1') {
                 document.currentScript.parentElement.classList.add('collapsed');
                 document.body.classList.add('sidebar-collapsed');
             }

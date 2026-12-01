@@ -96,7 +96,7 @@
 
                     <div style="background:#0d1222;border-radius:10px;padding:15px 16px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;color:#cfd5e4;line-height:1.9;overflow-x:auto">
                         <div style="color:#6b7694"># 1. operator credentials (never stored in .env)</div>
-                        <div>export DB_RESTORE_USERNAME=archhub_restore</div>
+                        <div>export DB_RESTORE_USERNAME=ayilarc_restore</div>
                         <div>export DB_RESTORE_PASSWORD=<span style="color:#6b7694">••••••••</span></div>
                         <div style="color:#6b7694;margin-top:9px"># 2. dry run — authenticates, changes nothing</div>
                         <div>{{ $command }} --validate-only</div>

@@ -64,7 +64,7 @@
                         'environments' => 'Manage deployment environments available to projects, services and diagrams',
                         'services' => 'Every registered service across all projects',
                         'audit' => 'Immutable record of user actions',
-                        'bin' => 'Deleted diagrams, recoverable for '.config('archhub.uploads.recycle_bin_days').' days',
+                        'bin' => 'Deleted diagrams, recoverable for '.config('ayilarc.uploads.recycle_bin_days').' days',
                     } }}
                 </div>
             </div>
@@ -223,7 +223,7 @@
                 <thead><tr><th style="width:32%">Diagram</th><th>Project</th><th>Deleted</th><th>Purges in</th><th></th></tr></thead>
                 <tbody>
                     @forelse ($bin as $diagram)
-                        @php $daysLeft = config('archhub.uploads.recycle_bin_days') - $diagram->deleted_at->diffInDays(now()); @endphp
+                        @php $daysLeft = config('ayilarc.uploads.recycle_bin_days') - $diagram->deleted_at->diffInDays(now()); @endphp
                         <tr>
                             <td class="cell-name">{{ $diagram->title }}<div class="cell-sub">{{ $diagram->formatLabel() }} · {{ $diagram->humanSize() }}</div></td>
                             <td style="color:var(--text-2)">{{ $diagram->project->name }}</td>

@@ -59,6 +59,6 @@ class BackupFailed extends Notification
             ->line($this->summary)
             ->line('Details: '.$this->detail)
             ->line('Check Administration → Backups for the full history.')
-            ->salutation('— AyilArc on '.config('archhub.portal_url'));
+            ->salutation('— AyilArc on '.config('ayilarc.portal_url'));
     }
 }

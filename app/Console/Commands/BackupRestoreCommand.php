@@ -40,11 +40,11 @@ class BackupRestoreCommand extends Command
             return self::FAILURE;
         }
 
-        $disk = Storage::disk(config('archhub.backup.disk'));
+        $disk = Storage::disk(config('ayilarc.backup.disk'));
         $filename = $this->argument('archive') ?: $this->newestArchive();
 
         if (! $filename) {
-            $this->error('No backup archives found on the ['.config('archhub.backup.disk').'] disk.');
+            $this->error('No backup archives found on the ['.config('ayilarc.backup.disk').'] disk.');
 
             return self::FAILURE;
         }
@@ -84,7 +84,7 @@ class BackupRestoreCommand extends Command
 
         if (! $restore->hasOperatorCredentials()) {
             $this->error("Operator credentials missing.\n"
-                .'  export DB_RESTORE_USERNAME=archhub_restore'."\n"
+                .'  export DB_RESTORE_USERNAME=ayilarc_restore'."\n"
                 .'  export DB_RESTORE_PASSWORD=...');
 
             return self::FAILURE;

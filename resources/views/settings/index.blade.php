@@ -7,7 +7,7 @@
         $tabs['storage'] = 'Storage';
     }
     $tabs += ['notifications' => 'Notifications', 'auth' => 'Authentication'];
-    $maxMb = round(config('archhub.uploads.max_size_kb') / 1024);
+    $maxMb = round(config('ayilarc.uploads.max_size_kb') / 1024);
 @endphp
 
 @section('content')
@@ -42,7 +42,7 @@
                     <div class="fg">
                         <label class="lbl" for="storage_path">Absolute server path</label>
                         <input class="inp @error('storage_path') err @enderror" id="storage_path" name="storage_path"
-                               value="{{ old('storage_path', $storagePath) }}" placeholder="/home/data/archhub" required>
+                               value="{{ old('storage_path', $storagePath) }}" placeholder="/home/data/ayilarc" required>
                         <span class="hint">The web server must be able to read and write this directory. Saving a new path copies existing diagram files and keeps their relative paths.</span>
                         @error('storage_path') <span class="err-msg">{{ $message }}</span> @enderror
                     </div>
@@ -58,8 +58,8 @@
             <div class="card-head"><div><div class="card-title">Organisation</div><div class="card-sub">Shown across the application</div></div></div>
             <div class="card-body">
                 <div class="form-grid">
-                    <div class="fg"><label class="lbl">Organisation name</label><input class="inp" value="{{ config('archhub.organisation') }}"></div>
-                    <div class="fg"><label class="lbl">Default client code prefix</label><input class="inp" value="{{ config('archhub.client_code_prefix') }}"></div>
+                    <div class="fg"><label class="lbl">Organisation name</label><input class="inp" value="{{ config('ayilarc.organisation') }}"></div>
+                    <div class="fg"><label class="lbl">Default client code prefix</label><input class="inp" value="{{ config('ayilarc.client_code_prefix') }}"></div>
                     <div class="fg"><label class="lbl">Timezone</label>
                         <select class="select" style="height:38px"><option>{{ config('app.timezone') }}</option><option>Asia/Kolkata</option><option>Europe/London</option></select>
                     </div>
@@ -68,7 +68,7 @@
                     </div>
                     <div class="fg full">
                         <label class="lbl">Internal portal URL</label>
-                        <input class="inp" value="{{ config('archhub.portal_url') }}">
+                        <input class="inp" value="{{ config('ayilarc.portal_url') }}">
                         <span class="hint">Used in email notifications sent on the internal network.</span>
                     </div>
                 </div>
@@ -80,28 +80,28 @@
             <div class="card-body" style="padding-top:6px">
                 <div class="srow">
                     <div class="srow-txt"><div class="srow-name">Allowed file types</div>
-                        <div class="srow-sub">{{ strtoupper(implode(', ', config('archhub.uploads.allowed_extensions'))) }}</div></div>
+                        <div class="srow-sub">{{ strtoupper(implode(', ', config('ayilarc.uploads.allowed_extensions'))) }}</div></div>
                 </div>
                 <div class="srow">
                     <div class="srow-txt"><div class="srow-name">Maximum file size</div><div class="srow-sub">{{ $maxMb }} MB per diagram</div></div>
                 </div>
                 <div class="srow">
                     <div class="srow-txt"><div class="srow-name">Keep version history</div><div class="srow-sub">Retain previous revisions on re-upload</div></div>
-                    <div class="switch {{ config('archhub.uploads.keep_versions') ? 'on' : '' }}" data-switch></div>
+                    <div class="switch {{ config('ayilarc.uploads.keep_versions') ? 'on' : '' }}" data-switch></div>
                 </div>
                 <div class="srow">
                     <div class="srow-txt"><div class="srow-name">Require approval before publish</div><div class="srow-sub">Architect sign-off for new diagrams</div></div>
-                    <div class="switch {{ config('archhub.uploads.require_approval') ? 'on' : '' }}" data-switch></div>
+                    <div class="switch {{ config('ayilarc.uploads.require_approval') ? 'on' : '' }}" data-switch></div>
                 </div>
                 <div class="srow">
                     <div class="srow-txt"><div class="srow-name">Soft delete (recycle bin)</div>
-                        <div class="srow-sub">Deleted diagrams recoverable for {{ config('archhub.uploads.recycle_bin_days') }} days</div></div>
+                        <div class="srow-sub">Deleted diagrams recoverable for {{ config('ayilarc.uploads.recycle_bin_days') }} days</div></div>
                     <div class="switch on" data-switch></div>
                 </div>
                 <div class="srow">
                     <div class="srow-txt"><div class="srow-name">Storage disk</div>
                         <div class="srow-sub">Private disk — files stream through an authenticated route</div></div>
-                    <span class="pill p-slate">{{ config('archhub.uploads.disk') }}</span>
+                    <span class="pill p-slate">{{ config('ayilarc.uploads.disk') }}</span>
                 </div>
             </div>
         </div>

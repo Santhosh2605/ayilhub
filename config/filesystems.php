@@ -42,7 +42,7 @@ return [
 
         'local' => [
             'driver' => 'local',
-            'root' => env('ARCHHUB_DIAGRAM_PATH', storage_path('app/private')),
+            'root' => env('AYILARC_DIAGRAM_PATH', storage_path('app/private')),
             'serve' => true,
             'throw' => false,
             'report' => false,

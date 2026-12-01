@@ -99,23 +99,23 @@ application role deliberately cannot create databases, so a compromise of the
 web tier cannot perform a restore:
 
 ```sql
-CREATE ROLE archhub LOGIN PASSWORD '...' NOSUPERUSER NOCREATEDB NOCREATEROLE;
-CREATE ROLE archhub_restore LOGIN PASSWORD '...' NOSUPERUSER CREATEDB NOCREATEROLE;
-CREATE DATABASE archhub OWNER archhub;
-GRANT CONNECT ON DATABASE archhub TO archhub_restore;
-GRANT archhub TO archhub_restore;
+CREATE ROLE ayilarc LOGIN PASSWORD '...' NOSUPERUSER NOCREATEDB NOCREATEROLE;
+CREATE ROLE ayilarc_restore LOGIN PASSWORD '...' NOSUPERUSER CREATEDB NOCREATEROLE;
+CREATE DATABASE ayilarc OWNER ayilarc;
+GRANT CONNECT ON DATABASE ayilarc TO ayilarc_restore;
+GRANT ayilarc TO ayilarc_restore;
 ```
 
 ```dotenv
 DB_CONNECTION=pgsql
 DB_HOST=127.0.0.1
 DB_PORT=5432
-DB_DATABASE=archhub
-DB_USERNAME=archhub
+DB_DATABASE=ayilarc
+DB_USERNAME=ayilarc
 DB_PASSWORD=secret
 
 # Authenticates backup archives. Keep a copy OUTSIDE the backups.
-ARCHHUB_BACKUP_KEY=<32+ random bytes>
+AYILARC_BACKUP_KEY=<32+ random bytes>
 ```
 
 Text search uses `whereLike()`, which compiles to `ILIKE` on PostgreSQL, so
@@ -143,20 +143,20 @@ Client architecture diagrams are sensitive, so they are **not** written to
 Delete is a **soft delete**: the row is trashed and the file is retained, so
 Administration → Recycle Bin can restore it within the retention window.
 
-Policy lives in `config/archhub.php` and is overridable via `.env`:
+Policy lives in `config/ayilarc.php` and is overridable via `.env`:
 
 ```dotenv
-ARCHHUB_DIAGRAM_DISK=local
-ARCHHUB_MAX_UPLOAD_KB=25600     # 25 MB
-ARCHHUB_KEEP_VERSIONS=true
-ARCHHUB_RECYCLE_DAYS=30
+AYILARC_DIAGRAM_DISK=local
+AYILARC_MAX_UPLOAD_KB=25600     # 25 MB
+AYILARC_KEEP_VERSIONS=true
+AYILARC_RECYCLE_DAYS=30
 ```
 
 Allowed formats: PNG, JPG, JPEG, SVG, PDF, DRAWIO, VSDX. PNG/JPG/SVG render
 inline in the lightbox, PDF renders in an iframe, DRAWIO/VSDX show a typed
 placeholder tile with a download action.
 
-With `ARCHHUB_KEEP_VERSIONS=true`, re-uploading the same title inside a project
+With `AYILARC_KEEP_VERSIONS=true`, re-uploading the same title inside a project
 keeps the old revision and marks it `superseded` rather than overwriting it.
 
 ---
@@ -209,6 +209,6 @@ history does not leak to another).
 5. Point the web root at `public/` and ensure `storage/` and
    `bootstrap/cache/` are writable by the web user
 6. Set `upload_max_filesize` and `post_max_size` in `php.ini` to at least the
-   configured `ARCHHUB_MAX_UPLOAD_KB`
+   configured `AYILARC_MAX_UPLOAD_KB`
 
 No `npm install` or asset build is required.

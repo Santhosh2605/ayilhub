@@ -23,7 +23,7 @@ class DemoSeeder extends Seeder
 
     public function run(): void
     {
-        $this->disk = config('archhub.uploads.disk');
+        $this->disk = config('ayilarc.uploads.disk');
 
         $users = $this->seedUsers();
         $types = $this->seedTypes();

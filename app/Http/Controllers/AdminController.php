@@ -39,7 +39,7 @@ class AdminController extends Controller
                     'section' => $section,
                     'backups' => Backup::with('requester')->latest()->paginate(15),
                     'running' => Backup::hasActiveRun(),
-                    'retention' => config('archhub.backup.retention'),
+                    'retention' => config('ayilarc.backup.retention'),
                     'diskUsage' => [
                         'used' => (int) $completed->sum('size'),
                         'count' => (int) $completed->count(),
@@ -60,7 +60,7 @@ class AdminController extends Controller
                 'tab' => $tab,
                 'section' => $section,
                 'bin' => $bin,
-                'retentionDays' => (int) config('archhub.uploads.recycle_bin_days'),
+                'retentionDays' => (int) config('ayilarc.uploads.recycle_bin_days'),
                 'diagrams' => $bin === 'diagrams' ? $diagrams->paginate(15) : null,
                 'projects' => $bin === 'projects' ? $projects->paginate(15) : null,
                 'diagramCount' => Diagram::onlyTrashed()->count(),

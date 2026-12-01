@@ -30,7 +30,7 @@ class DiagramsPruneCommand extends Command
 
     public function handle(): int
     {
-        $days = (int) ($this->option('days') ?: config('archhub.uploads.recycle_bin_days'));
+        $days = (int) ($this->option('days') ?: config('ayilarc.uploads.recycle_bin_days'));
         $cutoff = now()->subDays($days);
         $dryRun = (bool) $this->option('dry-run');
 
@@ -63,7 +63,7 @@ class DiagramsPruneCommand extends Command
         $missing = 0;
 
         try {
-            $disk = Storage::disk(config('archhub.uploads.disk'));
+            $disk = Storage::disk(config('ayilarc.uploads.disk'));
 
             foreach ($expired as $diagram) {
                 if ($disk->exists($diagram->file_path)) {

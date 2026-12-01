@@ -13,7 +13,7 @@
   /* ---------- Persistent desktop sidebar collapse ---------- */
   const sidebar = document.getElementById('sidebar');
   const sidebarToggle = document.querySelector('[data-toggle-sidebar-collapse]');
-  const sidebarStorageKey = 'archhub-sidebar-collapsed';
+  const sidebarStorageKey = 'ayilarc-sidebar-collapsed';
   if (sidebar && sidebarToggle) {
     const isSavedCollapsed = () => {
       try { return localStorage.getItem(sidebarStorageKey) === '1'; }

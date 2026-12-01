@@ -246,8 +246,8 @@ check_backup_tooling() {
         info "pg_dump v${client} / server v${server} — compatible"
     fi
 
-    if [ -z "$(env_value ARCHHUB_BACKUP_KEY '')" ]; then
-        warn 'ARCHHUB_BACKUP_KEY is not set; archives will be signed with APP_KEY.'
+    if [ -z "$(env_value AYILARC_BACKUP_KEY '')" ]; then
+        warn 'AYILARC_BACKUP_KEY is not set; archives will be signed with APP_KEY.'
         warn 'Set a dedicated key and store a copy with your DR runbook.'
     fi
 }

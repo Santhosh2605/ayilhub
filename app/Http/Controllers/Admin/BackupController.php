@@ -23,7 +23,7 @@ class BackupController extends Controller
             'section' => 'backups',
             'backups' => Backup::with('requester')->latest()->paginate(15),
             'running' => Backup::hasActiveRun(),
-            'retention' => config('archhub.backup.retention'),
+            'retention' => config('ayilarc.backup.retention'),
             'diskUsage' => $this->diskUsage(),
         ]);
     }

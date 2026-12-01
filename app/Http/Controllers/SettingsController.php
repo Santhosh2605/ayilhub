@@ -38,7 +38,7 @@ class SettingsController extends Controller
         $requestedPath = trim($validated['storage_path']);
         if (! str_starts_with($requestedPath, DIRECTORY_SEPARATOR)) {
             return back()->withInput()->withErrors([
-                'storage_path' => 'Enter an absolute server path, such as /home/data/archhub.',
+                'storage_path' => 'Enter an absolute server path, such as /home/data/ayilarc.',
             ]);
         }
 

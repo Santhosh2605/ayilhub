@@ -7,7 +7,7 @@
             <div style="font-size:16px;font-weight:650;letter-spacing:-.2px">Delete this diagram?</div>
             <div style="font-size:13px;color:var(--muted);margin-top:7px;line-height:1.55">
                 <b id="delName" style="color:var(--text)"></b> will be moved to the recycle bin and can be restored within
-                {{ config('archhub.uploads.recycle_bin_days') }} days.
+                {{ config('ayilarc.uploads.recycle_bin_days') }} days.
             </div>
         </div>
         <div class="modal-foot" style="justify-content:center">

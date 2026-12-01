@@ -57,7 +57,7 @@ class Backup extends Model
      */
     public static function reapStale(): int
     {
-        $cutoff = now()->subSeconds((int) config('archhub.backup.timeout') + 300);
+        $cutoff = now()->subSeconds((int) config('ayilarc.backup.timeout') + 300);
 
         return static::query()
             ->whereIn('status', [self::STATUS_PENDING, self::STATUS_RUNNING])
