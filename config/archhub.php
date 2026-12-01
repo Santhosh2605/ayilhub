@@ -7,10 +7,10 @@ return [
     | Organisation
     |--------------------------------------------------------------------------
     | Shown throughout the UI and in notification emails. Set
-    | ARCHHUB_PORTAL_URL to the address users use to reach ArchHub.
+    | ARCHHUB_PORTAL_URL to the address users use to reach AyilArc.
     */
 
-    'organisation' => env('ARCHHUB_ORG_NAME', 'ArchHub'),
+    'organisation' => env('ARCHHUB_ORG_NAME', 'AyilArc'),
     'client_code_prefix' => env('ARCHHUB_CODE_PREFIX', 'AH-'),
     'portal_url' => env('ARCHHUB_PORTAL_URL', 'http://localhost'),
 

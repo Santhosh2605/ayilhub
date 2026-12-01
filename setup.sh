@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# ArchHub — installer / bootstrapper
+# AyilArc — installer / bootstrapper
 #
 # Installs the system packages, PHP extensions and Composer dependencies the
 # application needs, then prepares the environment and database.
@@ -40,7 +40,7 @@ die()  { printf '\n%sERROR:%s %s\n\n' "$C_RED" "$C_RST" "$1" >&2; exit 1; }
 
 usage() {
     cat <<'EOF'
-ArchHub installer
+AyilArc installer
 
 Usage: ./setup.sh [options]
 
@@ -407,7 +407,7 @@ verify() {
 
 # ------------------------------------------------------------------ main ----
 printf '%s\n' "$C_B┌─────────────────────────────────────────────┐$C_RST"
-printf '%s\n' "$C_B│  ArchHub — Architecture Registry installer  │$C_RST"
+printf '%s\n' "$C_B│  AyilArc — Architecture Registry installer  │$C_RST"
 printf '%s\n' "$C_B└─────────────────────────────────────────────┘$C_RST"
 
 install_system_packages

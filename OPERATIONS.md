@@ -1,4 +1,4 @@
-# ArchHub — Backup & Recovery Operations
+# AyilArc — Backup & Recovery Operations
 
 Operational runbook for administrators and operators.
 Application documentation is in [README.md](README.md).
@@ -7,7 +7,7 @@ Application documentation is in [README.md](README.md).
 
 ## 1. Design in one page
 
-ArchHub stores two things that must be recovered **together**: PostgreSQL rows
+AyilArc stores two things that must be recovered **together**: PostgreSQL rows
 and diagram files on disk. A database dump alone restores rows pointing at
 files that no longer exist, so every archive carries both.
 
@@ -287,7 +287,7 @@ is framed by another origin, or in some cross-site POST flows. The session
 cookie never comes back, CSRF validation fails, and every POST returns
 **419 Page Expired**.
 
-When ArchHub is embedded cross-site **and** served over HTTPS:
+When AyilArc is embedded cross-site **and** served over HTTPS:
 
 ```dotenv
 SESSION_SECURE_COOKIE=true

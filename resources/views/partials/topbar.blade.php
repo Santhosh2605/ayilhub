@@ -4,7 +4,7 @@
     </button>
 
     <div class="crumbs">
-        <span>ArchHub</span><span>/</span><b>@yield('title', 'Home')</b>
+        <span>AyilArc</span><span>/</span><b>@yield('title', 'Home')</b>
     </div>
 
     <form class="topbar-search" method="GET" action="{{ route('projects.index', [], false) }}">

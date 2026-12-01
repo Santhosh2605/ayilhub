@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# ArchHub — reclaim disk space
+# AyilArc — reclaim disk space
 #
 # Removes only regenerable artefacts. Your code, .env, uploaded diagrams and
 # the database are never touched.
@@ -31,7 +31,7 @@ warn() { printf '    %s! %s%s\n' "$C_YEL" "$1" "$C_RST"; }
 
 usage() {
     cat <<'EOF'
-ArchHub cleanup
+AyilArc cleanup
 
 Usage: ./clean.sh [options]
 

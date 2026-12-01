@@ -1,4 +1,4 @@
-# ArchHub — Client Project Architecture & Service Connections
+# AyilArc — Client Project Architecture & Service Connections
 
 Internal-network Laravel application for managing client project architectures,
 their service connections, and architecture diagrams.

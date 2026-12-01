@@ -1,5 +1,5 @@
 /* ============================================================
-   ArchHub — application JS (vanilla, no bundler)
+   AyilArc — application JS (vanilla, no bundler)
    ============================================================ */
 (function () {
   'use strict';

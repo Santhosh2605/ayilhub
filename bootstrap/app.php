@@ -15,7 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         /*
-         * ArchHub runs behind a reverse proxy (nginx on the internal network,
+         * AyilArc runs behind a reverse proxy (nginx on the internal network,
          * or the preview proxy). Without trusting it, Laravel reads the
          * scheme from its own connection and generates http:// links on an
          * https:// page — browsers then block the stylesheet and every form

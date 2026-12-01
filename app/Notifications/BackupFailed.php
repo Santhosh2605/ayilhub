@@ -54,11 +54,11 @@ class BackupFailed extends Notification
     {
         return (new MailMessage)
             ->error()
-            ->subject('[ArchHub] '.$this->subject)
+            ->subject('[AyilArc] '.$this->subject)
             ->greeting('Backup alert')
             ->line($this->summary)
             ->line('Details: '.$this->detail)
             ->line('Check Administration → Backups for the full history.')
-            ->salutation('— ArchHub on '.config('archhub.portal_url'));
+            ->salutation('— AyilArc on '.config('archhub.portal_url'));
     }
 }
